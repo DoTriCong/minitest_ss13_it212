@@ -1,0 +1,154 @@
+LỊCH SỬ PROMPT - BÀI KIỂM TRA AI-ASSISTED SYSTEM DESIGN
+Chủ đề: Hệ thống Quản lý Khách sạn & Resort (Hotel Management System)
+Công cụ sử dụng: Claude
+===================================================================
+
+[PROMPT 01 - Thiết lập vai trò & bối cảnh]
+Bạn hãy đóng vai một IT Consultant & System Analyst có 10 năm kinh nghiệm tư vấn
+triển khai phần mềm cho ngành khách sạn - resort tại Việt Nam. Tôi là sinh viên
+đang làm bài tập thiết kế hệ thống. Từ giờ, khi tôi trao đổi, bạn hãy phản hồi
+với vai trò chuyên gia phân tích nghiệp vụ, đặt câu hỏi làm rõ nếu cần, và giúp
+tôi xây dựng dần một tài liệu SRS (Software Requirements Specification) hoàn
+chỉnh cho "Hệ thống Quản lý Khách sạn & Resort". Trước mắt bạn CHƯA cần viết
+tài liệu, chỉ cần xác nhận đã hiểu vai trò và tóm tắt ngắn gọn các bước bạn dự
+định làm để tư vấn cho tôi.
+
+[PROMPT 02 - Xác định phạm vi & đối tượng người dùng]
+Trước khi đi vào chi tiết, hãy liệt kê giúp tôi:
+1. Các đối tượng người dùng (Actor) chính có thể tương tác với hệ thống này
+   (tối thiểu 3 actor, có mô tả vai trò từng người).
+2. Đề xuất tối thiểu 4 phân hệ (module) cốt lõi mà một hệ thống quản lý khách
+   sạn/resort thực tế cần có, không chỉ dừng ở đặt phòng và thanh toán.
+Trình bày dạng bảng ngắn gọn, chưa cần đi sâu vào chức năng.
+
+[PROMPT 03 - Phản biện & mở rộng danh sách Actor]
+Danh sách actor bạn đưa ra đang thiếu vai trò "Nhân viên buồng phòng
+(Housekeeping)" - đây là actor rất quan trọng trong vận hành khách sạn vì họ
+quyết định trạng thái phòng có sẵn sàng bán hay không. Hãy bổ sung actor này,
+mô tả rõ trách nhiệm, và cập nhật lại bảng Actor hoàn chỉnh gồm: Khách hàng,
+Lễ tân, Nhân viên buồng phòng, Quản lý.
+
+[PROMPT 04 - Chốt danh sách Module]
+OK, tôi chốt 4 phân hệ sau, hãy dùng đúng tên này xuyên suốt tài liệu:
+1) Phân hệ Đặt phòng (Booking)
+2) Phân hệ Lễ tân & Thanh toán (Front Desk & POS)
+3) Phân hệ Buồng phòng & Bảo trì (Housekeeping)
+4) Phân hệ CRM & Báo cáo (CRM & Reporting)
+Với mỗi phân hệ, hãy liệt kê 3-4 chức năng chính (chưa cần viết đặc tả chi
+tiết), đảm bảo mỗi chức năng gắn với đúng actor sử dụng nó.
+
+[PROMPT 05 - Yêu cầu viết User Story]
+Bây giờ hãy viết User Story cho từng actor theo format chuẩn:
+"Là [actor], tôi muốn [hành động], để [mục đích/giá trị]".
+Mỗi actor cần ít nhất 4 user story, bao phủ đầy đủ các phân hệ đã chốt ở
+Prompt 04. Trình bày theo bảng có cột: Mã US, Actor, User Story, Độ ưu tiên
+(Cao/Trung bình/Thấp).
+
+[PROMPT 06 - Phản biện User Story bị thiếu]
+User story của Khách hàng đang thiếu tình huống "hủy hoặc đổi lịch đặt phòng"
+- đây là nhu cầu rất phổ biến trong thực tế và ảnh hưởng đến chính sách hoàn
+tiền. Hãy bổ sung user story này cho Khách hàng, đồng thời thêm 1 user story
+cho Quản lý về việc "thiết lập chương trình khuyến mãi theo mùa" vì tôi thấy
+thiếu phần quản lý giá/khuyến mãi.
+
+[PROMPT 07 - Đặc tả chức năng chi tiết (Functional Requirements)]
+Từ danh sách chức năng ở Prompt 04, hãy viết Functional Requirements chi tiết
+theo format: Mã FR, Tên chức năng, Actor liên quan, Mô tả, Điều kiện tiên
+quyết (Pre-condition), Luồng xử lý chính (Main flow, đánh số bước), Luồng
+ngoại lệ (Alternative flow). Làm cho 4 chức năng quan trọng nhất:
+- Đặt phòng trực tuyến
+- Check-in
+- Lập hóa đơn/Thanh toán
+- Cập nhật trạng thái phòng
+
+[PROMPT 08 - Yêu cầu bổ sung Non-Functional Requirements]
+Hãy viết thêm phần Non-Functional Requirements (Yêu cầu phi chức năng) cho hệ
+thống, tối thiểu bao gồm các nhóm: Hiệu năng (Performance), Bảo mật
+(Security - đặc biệt là dữ liệu thẻ thanh toán, dữ liệu cá nhân khách hàng
+theo Nghị định 13/2023 về bảo vệ dữ liệu cá nhân), Khả năng mở rộng
+(Scalability), Khả dụng (Availability), Khả năng sử dụng (Usability).
+
+[PROMPT 09 - Yêu cầu vẽ sơ đồ Use Case bằng Mermaid]
+Bây giờ hãy vẽ sơ đồ Use Case dạng Mermaid (flowchart) thể hiện đầy đủ 4 actor
+đã chốt và các use case tương ứng theo từng phân hệ, có gom nhóm use case vào
+subgraph theo tên phân hệ, dùng quan hệ <<include>> cho "Đặt phòng trực
+tuyến" bao gồm "Tìm & xem phòng trống", và <<extend>> cho "Check-in" mở rộng
+sang "Gọi dịch vụ/Order thêm".
+
+[PROMPT 10 - Chỉnh sửa sơ đồ Use Case - bổ sung actor còn thiếu]
+Sơ đồ Use Case hiện tại chưa thể hiện việc Lễ tân cũng có thể thực hiện "Đặt
+phòng" giúp khách (đặt phòng qua điện thoại/tại quầy), hãy thêm mũi tên từ
+actor Lễ tân đến use case "Đặt phòng trực tuyến". Ngoài ra thêm use case
+"Xác nhận đặt phòng" do Lễ tân thực hiện, vì hiện tại thiếu bước xác nhận sau
+khi khách đặt online.
+
+[PROMPT 11 - Yêu cầu vẽ ERD]
+Tiếp theo, hãy thiết kế sơ đồ ERD (Entity Relationship Diagram) dạng Mermaid
+erDiagram cho toàn bộ hệ thống, dựa trên các Functional Requirements đã có.
+Xác định rõ các bảng chính: Guest, Room, RoomType, Booking, BookingDetail,
+Invoice, InvoiceItem, Service, Staff, HousekeepingTask. Với mỗi bảng liệt kê
+đầy đủ trường dữ liệu, khóa chính (PK), khóa ngoại (FK), và xác định đúng bản
+chất quan hệ 1-N hay N-N giữa các bảng.
+
+[PROMPT 12 - Chỉnh sửa ERD - thêm trường trạng thái]
+Bảng Booking đang thiếu trường trạng thái - hãy thêm trường "status" vào bảng
+BOOKING với các giá trị có thể có: Chờ xác nhận, Đã xác nhận, Đã check-in, Đã
+check-out, Đã hủy. Tương tự, hãy thêm trường "status" cho bảng ROOM (Trống,
+Đang ở, Đang dọn, Bảo trì) và bảng INVOICE (Chưa thanh toán, Đã thanh toán,
+Thanh toán một phần) vì đây là các trường bắt buộc phải có để vận hành thực
+tế.
+
+[PROMPT 13 - Chỉnh sửa ERD - bổ sung quan hệ còn thiếu]
+Tôi thấy thiếu bảng ROLE để quản lý phân quyền nhân viên (Lễ tân/Buồng
+phòng/Quản lý) và thiếu bảng PROMOTION để lưu chương trình khuyến mãi theo
+loại phòng (khớp với user story ở Prompt 06), cùng bảng FEEDBACK để khách
+hàng đánh giá sau khi lưu trú. Hãy bổ sung 3 bảng này vào ERD với quan hệ phù
+hợp với các bảng đã có.
+
+[PROMPT 14 - Yêu cầu sơ đồ kiến trúc hệ thống]
+Hãy vẽ thêm 1 sơ đồ kiến trúc tổng quan (System Architecture) dạng Mermaid
+flowchart, thể hiện: Web App (khách đặt phòng online) và ứng dụng PMS nội bộ
+gọi qua API Gateway, phía sau là các service riêng cho từng phân hệ
+(Booking Service, Front Desk & Billing Service, Housekeeping Service, CRM &
+Reporting Service, Notification Service), kết nối tới Database chính và
+Cache, có tích hợp cổng thanh toán bên thứ 3 và dịch vụ gửi SMS/Email.
+
+[PROMPT 15 - Tổng hợp thành tài liệu SRS hoàn chỉnh]
+Bây giờ hãy tổng hợp toàn bộ nội dung đã thống nhất từ Prompt 01 đến Prompt 14
+thành một tài liệu SRS hoàn chỉnh, có cấu trúc chuẩn gồm các phần: 1) Giới
+thiệu (mục đích, phạm vi, định nghĩa/từ viết tắt), 2) Tổng quan hệ thống
+(actor, module), 3) User Stories, 4) Yêu cầu chức năng chi tiết, 5) Yêu cầu
+phi chức năng, 6) Sơ đồ Use Case, 7) Sơ đồ ERD kèm Data Dictionary, 8) Sơ đồ
+kiến trúc hệ thống, 9) Ràng buộc & Giả định, 10) Lộ trình triển khai đề xuất
+(3 giai đoạn). Đánh số mục rõ ràng như một tài liệu kỹ thuật chuyên nghiệp,
+không thêm lời chào hay lời dẫn thừa.
+
+[PROMPT 16 - Yêu cầu bổ sung phần Data Dictionary chi tiết hơn]
+Phần Data Dictionary hiện tại chỉ liệt kê tên trường, hãy bổ sung thêm cột
+"Kiểu dữ liệu" và "Ghi chú/Ràng buộc" (ví dụ: NOT NULL, UNIQUE, giá trị mặc
+định) cho bảng BOOKING, ROOM và INVOICE vì đây là 3 bảng lõi của hệ thống.
+
+[PROMPT 17 - Yêu cầu thêm lộ trình triển khai (Roadmap)]
+Hãy đề xuất lộ trình triển khai theo 3 giai đoạn (Phase 1, 2, 3), mỗi giai
+đoạn nêu rõ phân hệ nào được ưu tiên xây dựng trước, lý do ưu tiên, và thời
+gian dự kiến (theo tuần), giả định team gồm 2 backend, 2 frontend, 1 QA.
+
+[PROMPT 18 - Rà soát và tinh chỉnh văn phong toàn bộ tài liệu]
+Hãy rà soát lại toàn bộ tài liệu SRS, đảm bảo văn phong nhất quán, thuật ngữ
+tiếng Anh/Việt dùng thống nhất xuyên suốt (ví dụ luôn dùng "Check-in" thay vì
+lúc thì "nhận phòng" lúc thì "Check-in"), loại bỏ mọi câu chào hỏi, mở đầu
+hoặc kết luận kiểu "Đây là tài liệu của bạn..." hoặc "Hy vọng tài liệu này hữu
+ích...". Chỉ giữ lại nội dung nghiệp vụ - kỹ thuật thuần túy để tôi xuất ra
+file Word.
+
+[PROMPT 19 - Xuất file giao nộp]
+Hãy xuất tài liệu SRS hoàn chỉnh trên thành file .docx được format chuyên
+nghiệp (có mục lục, tiêu đề phân cấp, bảng biểu rõ ràng), đồng thời render 3
+sơ đồ Mermaid (Use Case, ERD, Kiến trúc hệ thống) thành hình ảnh và chèn trực
+tiếp vào file, không để lại đoạn mã Mermaid thô trong tài liệu. Ngoài ra, xuất
+riêng file History_Prompts.txt chứa toàn bộ các prompt tôi đã dùng trong quá
+trình làm việc với bạn, không bao gồm câu trả lời của bạn.
+
+===================================================================
+(Hết lịch sử prompt - Tổng cộng 19 prompt, thực hiện theo phương pháp
+Iterative Prompting / Step-by-step Prompting, không sử dụng Zero-shot)
